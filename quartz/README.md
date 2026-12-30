@@ -27,6 +27,10 @@ cd quartz-engine && npm ci && npx quartz build -d content --serve
 # 打开 http://localhost:8080
 ```
 
+## 启用 CI（手动一步）
+
+Muse 的 GitHub App 没有 workflows 写入权限，CI 文件暂以 `quartz/deploy-workflow.yml` 形式放在本目录。启用：在 GitHub 网页把该文件复制为 `.github/workflows/quartz.yml`（或本地 `git mv` 后 push），删掉文件头注释即可。启用后 PR 自动构建验证、push main 自动部署。
+
 ## 合并后需要手动做的一步
 
 GitHub 仓库 **Settings → Pages → Build and deployment → Source** 切到 **GitHub Actions**。切换前旧 MkDocs 站点照常工作；切换后站点地址不变，仍是 <https://mufans.github.io/knowledge-base/>，只是渲染引擎换成 Quartz。
