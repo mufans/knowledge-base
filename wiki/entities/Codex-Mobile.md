@@ -62,3 +62,28 @@ OpenAI正式将Codex编程Agent集成到ChatGPT移动端App中。这意味着**�
 | 原创性 | 7 | 0.15 | 1.05 |
 | 格式规范 | 8 | 0.15 | 1.20 |
 | **加权总分** | | | **7.60** |
+
+## 2026-12-28 更新：Codex Cloud iPhone/iPad 实时预览
+
+> 来源：[SiliconANGLE 报道](https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/)（2026-12-29 发布，引用 OpenAI Developers 官方 X 帖与 OpenAI 支持文档）；Tech Radar S 级信号，2026-12-30 编译入本页。
+
+### Fact（已核实事实）
+
+- OpenAI 为 Codex Cloud 增加 iPhone/iPad 应用实时预览：用户在 iPhone 上向 ChatGPT 描述要构建的 App，即可在对话旁交互式预览并迭代修改，官方称无需 Xcode 配置（[SiliconANGLE](https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/)）。
+- 该功能构建在 2026 年 5 月 Codex 进入 iPhone 版 ChatGPT 之上：此前手机端只能启动 Mac 上 Codex 的任务并查看进度，预览必须回到 Mac（[SiliconANGLE](https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/)）。
+- 可用范围：ChatGPT Plus、Pro、Business 订阅者且拥有 Codex Cloud 访问权限；入口为 iPhone 版 ChatGPT 内的 Codex，选择云环境后描述应用（[SiliconANGLE](https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/)）。
+- **边界（反面证据）**：实时预览运行在浏览器中，仅支持 SwiftUI 子集；真正构建、签名、安装到 iPhone 仍需 Mac + Xcode，现阶段无法仅用手机完成整 App 交付。Android 版 Codex Cloud 已存在，实时预览被官方员工称为「coming soon」，无具体日期（[SiliconANGLE](https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/)）。
+
+### Inference（推断）
+
+- 移动端编程 Agent 的瓶颈从「生成代码」转向「预览-反馈回路」：云端隔离 VM 执行 + 浏览器渲染 SwiftUI 子集，把 UI 迭代回路搬到手机上，Mac 退化为签名/发布终端。
+- 对原生开发者的价值不在替代 Xcode，而在碎片时间验证交互想法；复杂状态、原生能力与性能问题仍需真机与完整工具链。
+
+### Hypothesis（待验证）
+
+- 若 Android 预览与 HarmonyOS/跨端预览跟进，「手机描述—云端构建—手机预览」可能成为原型阶段的默认范式，并倒逼 IDE 厂商提供云端预览能力。
+
+### 关联
+
+- [FastAPI-MCP](FastAPI-MCP.md)：Agent 工具面（后端）与预览面（移动端）的同批信号
+- [Android-Post-Quantum-TLS](../concepts/Android-Post-Quantum-TLS.md)：移动平台网络栈演进
