@@ -1,0 +1,88 @@
+# ⚠️ 待启用：Muse 的 GitHub App 没有 workflows 写入权限，此文件暂放在 quartz/ 下。
+# 启用方法（二选一，约 1 分钟）：
+#   1. 在 GitHub 网页把本文件移动/复制为 .github/workflows/quartz.yml（删掉这段注释）
+#   2. 本地 git mv quartz/deploy-workflow.yml .github/workflows/quartz.yml 后 push
+# 启用后：PR 自动构建验证，push main 自动部署到 GitHub Pages。
+name: Quartz
+
+# Quartz 面板：引擎不进仓库，CI 时拉取上游 jackyzha0/quartz v4 组装构建。
+# - pull_request：只构建验证，不部署
+# - push main：构建并部署到 GitHub Pages（需先在 Settings → Pages 把 Source 切到 GitHub Actions）
+on:
+  pull_request:
+    paths:
+      - "wiki/**"
+      - "quartz/**"
+      - ".github/workflows/quartz.yml"
+  push:
+    branches: [main]
+    paths:
+      - "wiki/**"
+      - "quartz/**"
+      - ".github/workflows/quartz.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quartz-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout knowledge-base
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout Quartz engine (v4)
+        uses: actions/checkout@v4
+        with:
+          repository: jackyzha0/quartz
+          ref: v4
+          path: quartz-engine
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: quartz-engine/package-lock.json
+
+      - name: Assemble content (wiki layer only)
+        run: |
+          rm -rf quartz-engine/content
+          mkdir -p quartz-engine/content
+          cp quartz/index.md quartz-engine/content/index.md
+          cp -R wiki/. quartz-engine/content/
+          cp quartz/quartz.config.ts quartz-engine/quartz.config.ts
+
+      - name: Build site
+        working-directory: quartz-engine
+        run: |
+          npm ci
+          npx quartz build -d content -o public
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: quartz-engine/public
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
