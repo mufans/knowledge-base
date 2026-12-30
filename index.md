@@ -79,3 +79,6 @@
 - [FastAPI-MCP](wiki/entities/FastAPI-MCP.md) - FastAPI 0.169.0 原生 MCP 支持 app.mcp() 与鉴权隔离风险
 - [Android-Post-Quantum-TLS](wiki/concepts/Android-Post-Quantum-TLS.md) - Android 后量子 TLS 迁移时间线与开发者动作清单
 - [Codex-Mobile](wiki/entities/Codex-Mobile.md) - 更新：Codex Cloud iPhone/iPad 实时预览（2026-12-28）
+- [Agent-Guardrails-Regression-Not-Prediction](wiki/syntheses/Agent-Guardrails-Regression-Not-Prediction.md) - Agent 写 guardrail 防回归不防新 bug，CI 变绿还要审计测试弱化
+- [Skills-As-Framework-Primitive](wiki/concepts/Skills-As-Framework-Primitive.md) - Skills 成为框架原语，竞争点是信任边界
+- [Code-Mode-Tool-Surface](wiki/concepts/Code-Mode-Tool-Surface.md) - 工具面塌缩进 Code Mode，权限粒度下沉到路由
