@@ -73,3 +73,9 @@
 - [career-transition-plan](raw/projects/career-transition-plan)
 - [mobile-dev-agent-architecture](raw/projects/mobile-dev-agent-architecture)
 - [openclaw-source-study](raw/projects/openclaw-source-study)
+
+## Tech Radar 编译（2026-12-30）
+
+- [FastAPI-MCP](wiki/entities/FastAPI-MCP.md) - FastAPI 0.169.0 原生 MCP 支持 app.mcp() 与鉴权隔离风险
+- [Android-Post-Quantum-TLS](wiki/concepts/Android-Post-Quantum-TLS.md) - Android 后量子 TLS 迁移时间线与开发者动作清单
+- [Codex-Mobile](wiki/entities/Codex-Mobile.md) - 更新：Codex Cloud iPhone/iPad 实时预览（2026-12-28）

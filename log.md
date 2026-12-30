@@ -1332,3 +1332,4 @@ Agentic Coding成为主旋律 | AI隐私焦虑升温 | AI学习工具需求旺�
 - 详情见 raw/inbox/2026-08-18-社交媒体.md
 2026-08-18 | ingest | wiki/syntheses/2026-08-18-每日轻扫描-DSH-生态爆发与端侧推理信号.md | Knowledge Compiler 发布 candidate-e5aa5ecb8d06e2119b39（fact citation 100%）
 2026-08-18 | ingest | v4/knowledge/articles/2026-08-18 (35篇) | 创建2篇wiki页面：Are-Latent-Reasoning-Models-Interpretable(8.0)、CodeWhale(8.0)；跳过33篇（23篇已有页面无新内容、AMIE医疗领域不匹配、Sheets/AI-Mode等低技术含量产品文）
+2026-12-30 | compile | wiki/entities/FastAPI-MCP.md, wiki/concepts/Android-Post-Quantum-TLS.md, wiki/entities/Codex-Mobile.md（更新） | Tech Radar 每日编译首批：入队 25、编译 3 页、拒绝 5 条（时效性新闻）、积压 pending 17；分支 kb/compile-2026-12-30 + PR 待 Ana 审阅
