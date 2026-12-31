@@ -82,3 +82,9 @@
 - [Agent-Guardrails-Regression-Not-Prediction](wiki/syntheses/Agent-Guardrails-Regression-Not-Prediction.md) - Agent 写 guardrail 防回归不防新 bug，CI 变绿还要审计测试弱化
 - [Skills-As-Framework-Primitive](wiki/concepts/Skills-As-Framework-Primitive.md) - Skills 成为框架原语，竞争点是信任边界
 - [Code-Mode-Tool-Surface](wiki/concepts/Code-Mode-Tool-Surface.md) - 工具面塌缩进 Code Mode，权限粒度下沉到路由
+
+## Tech Radar 编译（2026-12-31）
+
+- [AI-Client-Trust-Boundary-Umber-Finch](wiki/syntheses/AI-Client-Trust-Boundary-Umber-Finch.md) - Umber Finch 之后 AI 客户端信任按可审计面分级，CLI 与 Desktop 分开评
+- [Agent-Blast-Radius-Isolation-Not-Approval](wiki/concepts/Agent-Blast-Radius-Isolation-Not-Approval.md) - Agent 破坏半径靠隔离/受控操作面/可回退，不靠逐条审批
+- [Evidence-Bound-Acceptance](wiki/syntheses/Evidence-Bound-Acceptance.md) - 验收结论绑冻结 AC、源码快照与证据 hash；信任按独立反馈回路分级
