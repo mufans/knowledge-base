@@ -85,6 +85,6 @@
 
 ## Tech Radar 编译（2026-12-31）
 
-- [AI-Client-Trust-Boundary-Umber-Finch](wiki/syntheses/AI-Client-Trust-Boundary-Umber-Finch.md) - Umber Finch 之后 AI 客户端信任按可审计面分级，CLI 与 Desktop 分开评
+- [AI-Client-Trust-Boundary-Umber-Finch](wiki/syntheses/AI-Client-Trust-Boundary-Umber-Finch.md) - 两个桌面客户端之后：隐私开关不是执行机制，信任按可审计面与服务端强制分级（2027-01-01 更新：Codex 本地 diff 外发）
 - [Agent-Blast-Radius-Isolation-Not-Approval](wiki/concepts/Agent-Blast-Radius-Isolation-Not-Approval.md) - Agent 破坏半径靠隔离/受控操作面/可回退，不靠逐条审批
 - [Evidence-Bound-Acceptance](wiki/syntheses/Evidence-Bound-Acceptance.md) - 验收结论绑冻结 AC、源码快照与证据 hash；信任按独立反馈回路分级
